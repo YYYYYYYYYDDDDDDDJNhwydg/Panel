@@ -1,0 +1,101 @@
+@use '../mixins' as mix;
+
+@reference "tailwindcss/theme";
+@reference "tailwindcss/utilities";
+
+.loginContainer {
+	@include mix.flex-center;
+	min-height: 100vh;
+	padding: 1rem;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+	.loginCard {
+		width: 100%;
+		max-width: 440px;
+		padding: 2.5rem;
+		backdrop-filter: blur(10px);
+		background: rgba(255, 255, 255, 0.95);
+
+		.header {
+			text-align: center;
+			margin-bottom: 2rem;
+
+			.title {
+				@apply mb-2 text-2xl font-bold;
+				background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+			}
+
+			.subtitle {
+				@apply text-sm text-gray-500;
+			}
+		}
+
+		.form {
+			@include mix.flex-column(1.5rem);
+			gap: 1.5rem;
+
+			.input {
+				@apply transition-all duration-200;
+
+				&:focus-within {
+				}
+			}
+
+			.alert {
+				animation: slideDown 0.3s ease;
+			}
+
+			.testButtons {
+				@apply mt-2 flex gap-2;
+
+				.testButton {
+					@apply flex-1;
+				}
+			}
+
+			.submitButton {
+				@apply mt-4 py-3 text-base font-medium;
+				transition: all 0.3s ease;
+
+				&:hover:not(:disabled) {
+					transform: translateY(-1px);
+					box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+				}
+			}
+
+			.footer {
+				@apply mt-6 border-t border-gray-200 pt-6;
+
+				.footerText {
+					@apply text-center text-xs leading-relaxed;
+				}
+			}
+		}
+	}
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 640px) {
+	.loginContainer {
+		.loginCard {
+			padding: 1.5rem;
+			margin: 1rem;
+
+			.testButtons {
+				flex-direction: column;
+			}
+		}
+	}
+}
