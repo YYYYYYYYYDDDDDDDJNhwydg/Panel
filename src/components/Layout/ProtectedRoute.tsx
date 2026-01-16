@@ -14,18 +14,17 @@ export default function ProtectedRoute({
 	children: React.ReactNode
 }) {
 	const [isChecking, setIsChecking] = useState(true)
-	const { isAuthenticated, checkAuth, initialize } = useAuthStore()
+	const { isAuthenticated, checkAuth } = useAuthStore()
 	const router = useRouter()
 	const pathname = usePathname()
 
 	useEffect(() => {
 		const verifyAuth = async () => {
-			setIsChecking(true)
-
 			const token = authService.getToken()
 
 			if (!token) {
 				router.push(`/login?redirect=${encodeURIComponent(pathname)}`)
+				setIsChecking(false)
 				return
 			}
 
@@ -33,8 +32,11 @@ export default function ProtectedRoute({
 
 			if (!isValid) {
 				router.push(
-					`/login?redirect=${encodeURIComponent(pathname)}&error=session_expired`
+					`/login?redirect=${encodeURIComponent(
+						pathname
+					)}&error=session_expired`
 				)
+				setIsChecking(false)
 				return
 			}
 
@@ -43,10 +45,6 @@ export default function ProtectedRoute({
 
 		verifyAuth()
 	}, [pathname, router, checkAuth])
-
-	useEffect(() => {
-		initialize()
-	}, [initialize])
 
 	if (isChecking) {
 		return (

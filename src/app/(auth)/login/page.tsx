@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
+import { authService } from '@/shared/services'
+
 import BTN from '../../../../public/BTX•.svg'
 import styles from '../../../styles/modules/login.module.scss'
 
@@ -56,10 +58,9 @@ export default function LoginPage() {
 	}, [isAuthenticated, router, redirectTo])
 
 	const fillTestData = (role: 'admin' | 'user') => {
-		role === 'admin'
-		{
-			setValue('email', 'admin@example.com')
-			setValue('password', 'admin123')
+		if (role === 'admin') {
+			setValue('email', 'emilys')
+			setValue('password', 'emilyspass')
 		}
 	}
 
@@ -68,43 +69,48 @@ export default function LoginPage() {
 			setLoading(true)
 			setError('')
 
-			const mockLogin = async () => {
-				return new Promise<{ token: string; user: any }>(
-					(resolve, reject) => {
-						setTimeout(() => {
-							if (data.email.includes('admin')) {
-								resolve({
-									token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkbWluIiwiaWF0IjoxNTE2MjM5MDIyLCJyb2xlIjoiYWRtaW4ifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
-									user: {
-										id: 1,
-										name: 'Администратор',
-										email: data.email,
-										role: 'admin',
-										avatar: 'https://i.pravatar.cc/150?u=admin',
-										createdAt: new Date().toISOString()
-									}
-								})
-							} else if (data.email.includes('user')) {
-								resolve({
-									token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlVzZXIiLCJpYXQiOjE1MTYyMzkwMjIsInJvbGUiOiJ1c2VyIn0.4D8qLwBvPJZLw8h8qLwBvPJZLw8h8qLwBvPJZLw8h8',
-									user: {
-										id: 2,
-										name: 'Пользователь',
-										email: data.email,
-										role: 'user',
-										avatar: 'https://i.pravatar.cc/150?u=user',
-										createdAt: new Date().toISOString()
-									}
-								})
-							} else {
-								reject(new Error('Неверные учетные данные'))
-							}
-						}, 1000)
-					}
-				)
-			}
+			// const mockLogin = async () => {
+			// 	return new Promise<{ token: string; user: any }>(
+			// 		(resolve, reject) => {
+			// 			setTimeout(() => {
+			// 				if (data.email.includes('admin')) {
+			// 					resolve({
+			// 						token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkbWluIiwiaWF0IjoxNTE2MjM5MDIyLCJyb2xlIjoiYWRtaW4ifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
+			// 						user: {
+			// 							id: 1,
+			// 							name: 'Администратор',
+			// 							email: data.email,
+			// 							role: 'admin',
+			// 							avatar: 'https://i.pravatar.cc/150?u=admin',
+			// 							createdAt: new Date().toISOString()
+			// 						}
+			// 					})
+			// 				} else if (data.email.includes('user')) {
+			// 					resolve({
+			// 						token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlVzZXIiLCJpYXQiOjE1MTYyMzkwMjIsInJvbGUiOiJ1c2VyIn0.4D8qLwBvPJZLw8h8qLwBvPJZLw8h8qLwBvPJZLw8h8',
+			// 						user: {
+			// 							id: 2,
+			// 							name: 'Пользователь',
+			// 							email: data.email,
+			// 							role: 'user',
+			// 							avatar: 'https://i.pravatar.cc/150?u=user',
+			// 							createdAt: new Date().toISOString()
+			// 						}
+			// 					})
+			// 				} else {
+			// 					reject(new Error('Неверные учетные данные'))
+			// 				}
+			// 			}, 1000)
+			// 		}
+			// 	)
+			// }
 
-			const response = await mockLogin()
+			// const response = await mockLogin()
+
+			const response = await authService.login({
+				email: data.email,
+				password: data.password
+			})
 
 			await login(response.token, response.user)
 

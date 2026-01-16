@@ -8,7 +8,7 @@ export const authService = {
 	async login(credentials: LoginCredentials): Promise<LoginResponse> {
 		try {
 			const response = await api.post<LoginResponse>(
-				'https://test-api.live-server.xyz/auth/login',
+				'https://dummyjson.com/auth/login',
 				credentials
 			)
 
@@ -35,14 +35,11 @@ export const authService = {
 
 	async validateToken(token: string): Promise<boolean> {
 		try {
-			const response = await api.get(
-				'https://test-api.live-server.xyz/auth/validate',
-				{
-					headers: {
-						Authorization: `Bearer ${token}`
-					}
+			const response = await api.get('https://dummyjson.com/auth/me', {
+				headers: {
+					Authorization: `Bearer ${token}`
 				}
-			)
+			})
 			return response.status === 200
 		} catch {
 			return false
@@ -57,7 +54,7 @@ export const authService = {
 
 		try {
 			const response = await api.get<LoginResponse['user']>(
-				'https://test-api.live-server.xyz/auth/profile',
+				'https://dummyjson.com/auth/me',
 				{
 					headers: {
 						Authorization: `Bearer ${token}`

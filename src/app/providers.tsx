@@ -15,8 +15,10 @@ export function Providers({
 	const { initialize } = useAuthStore()
 
 	useEffect(() => {
-		initialize()
-	}, [initialize])
+		if (token) {
+			initialize()
+		}
+	}, [initialize, token])
 
 	return <HeroUIProvider>{children}</HeroUIProvider>
 }

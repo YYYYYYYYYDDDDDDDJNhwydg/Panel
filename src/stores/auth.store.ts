@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-import { authService } from '@/shared/services/auth.service'
+import { authService } from '@/shared/services'
 import { AuthState, User } from '@/shared/type'
 
 import { setCookie } from '@/utils/cookies'
@@ -23,24 +23,22 @@ export const useAuthStore = create<AuthStore>()(
 
 			initialize: async () => {
 				const token = authService.getToken()
-				if (token) {
-					try {
-						const isValid = await authService.validateToken(token)
-						if (isValid) {
-							const user = await authService.getProfile()
-							set({ token, user, isAuthenticated: true })
-						} else {
-							authService.logout()
-							set({
-								token: null,
-								user: null,
-								isAuthenticated: false
-							})
-						}
-					} catch {
+				if (!token) return
+
+				try {
+					const isValid = await authService.validateToken(token)
+
+					if (!isValid) {
 						authService.logout()
 						set({ token: null, user: null, isAuthenticated: false })
+						return
 					}
+
+					const user = await authService.getProfile()
+					set({ token, user, isAuthenticated: true })
+				} catch {
+					authService.logout()
+					set({ token: null, user: null, isAuthenticated: false })
 				}
 			},
 
